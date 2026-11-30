@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+
+class IconeNavCbt extends StatelessWidget {
+  final Widget child;
+  final double tamanho;
+  final VoidCallback? onTap;
+
+  const IconeNavCbt({
+    super.key,
+    required this.child,
+    this.tamanho = 56,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const azulCbt = Color(0xFF144C74);
+    const douradoCbt = Color(0xFFD4AF37);
+
+    final widgetVisual = Container(
+      width: tamanho,
+      height: tamanho,
+      decoration: BoxDecoration(
+        color: azulCbt,
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: azulCbt.withValues(alpha: 0.9), width: 1),
+      ),
+      padding: const EdgeInsets.all(4),
+      child: Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: azulCbt,
+          border: Border.all(color: Colors.white, width: 2.2),
+          boxShadow: const [
+            BoxShadow(
+              color: douradoCbt,
+              spreadRadius: 0.8,
+            ),
+          ],
+        ),
+        alignment: Alignment.center,
+        child: child,
+      ),
+    );
+
+    if (onTap == null) return widgetVisual;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(4),
+      child: widgetVisual,
+    );
+  }
+}

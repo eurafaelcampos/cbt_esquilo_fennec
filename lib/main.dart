@@ -8,6 +8,7 @@ import 'package:cbt_esquilo_fennec/screens/aviso_acesso_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/termos_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/privacidade_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/boas_vindas_screen.dart';
+import 'screens/tutorial_screen.dart';
 
 void main() {
   runApp(
@@ -123,9 +124,10 @@ class _CbtAppState extends State<CbtApp> {
         );
 
       case _EtapaApp.tutorial:
-        return _telaProvisoria(
-          titulo: 'Tutorial do CBT',
-          mensagem: 'Em construção — próxima etapa.',
+        return TutorialScreen(
+          onVoltar: () {
+            setState(() => _etapa = _EtapaApp.boasVindas);
+          },
         );
 
       case _EtapaApp.programa:
