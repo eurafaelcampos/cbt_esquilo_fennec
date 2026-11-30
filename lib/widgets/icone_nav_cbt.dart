@@ -25,12 +25,12 @@ class IconeNavCbt extends StatelessWidget {
         borderRadius: BorderRadius.circular(4),
         border: Border.all(color: azulCbt.withValues(alpha: 0.9), width: 1),
       ),
-      padding: const EdgeInsets.all(4),
+      padding: EdgeInsets.all(tamanho * 0.07),
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: azulCbt,
-          border: Border.all(color: Colors.white, width: 2.2),
+          border: Border.all(color: Colors.white, width: 2.0),
           boxShadow: const [
             BoxShadow(
               color: douradoCbt,
@@ -38,8 +38,12 @@ class IconeNavCbt extends StatelessWidget {
             ),
           ],
         ),
+        padding: const EdgeInsets.all(3),
         alignment: Alignment.center,
-        child: child,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: child,
+        ),
       ),
     );
 

@@ -11,6 +11,7 @@ import 'package:cbt_esquilo_fennec/screens/boas_vindas_screen.dart';
 import 'screens/tutorial_screen.dart';
 import 'models/capitulo_cbt.dart';
 import 'screens/menu_principal_screen.dart';
+import 'screens/sobre_screen.dart';
 
 void main() {
   runApp(
@@ -33,6 +34,7 @@ enum _EtapaApp {
   boasVindas,
   tutorial,
   programa,
+  sobre,
 }
 
 class CbtApp extends StatefulWidget {
@@ -133,16 +135,28 @@ class _CbtAppState extends State<CbtApp> {
         );
 
       case _EtapaApp.programa:
-        return MenuPrincipalScreen(
-          onSelecionarCapitulo: (capitulo) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Selecionado: ${capitulo.rotuloCompleto}'),
-                duration: const Duration(seconds: 1),
-              ),
-            );
-          },
-        );
+     return MenuPrincipalScreen(
+       onSelecionarCapitulo: (capitulo) {
+         if (capitulo.numero == 22) {
+           setState(() => _etapa = _EtapaApp.sobre);
+           return;
+         }
+
+         ScaffoldMessenger.of(context).showSnackBar(
+           SnackBar(
+             content: Text('Selecionado: ${capitulo.rotuloCompleto}'),
+             duration: const Duration(seconds: 1),
+           ),
+         );
+       },
+     );
+
+   case _EtapaApp.sobre:
+     return SobreScreen(
+       onMenuPrincipal: () {
+         setState(() => _etapa = _EtapaApp.programa);
+       },
+     );
     }
   }
 
