@@ -9,6 +9,8 @@ import 'package:cbt_esquilo_fennec/screens/termos_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/privacidade_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/boas_vindas_screen.dart';
 import 'screens/tutorial_screen.dart';
+import 'models/capitulo_cbt.dart';
+import 'screens/menu_principal_screen.dart';
 
 void main() {
   runApp(
@@ -131,9 +133,15 @@ class _CbtAppState extends State<CbtApp> {
         );
 
       case _EtapaApp.programa:
-        return _telaProvisoria(
-          titulo: 'Programa - CBT Esquilo/Fennec',
-          mensagem: 'Em construção — próxima etapa.',
+        return MenuPrincipalScreen(
+          onSelecionarCapitulo: (capitulo) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Selecionado: ${capitulo.rotuloCompleto}'),
+                duration: const Duration(seconds: 1),
+              ),
+            );
+          },
         );
     }
   }
