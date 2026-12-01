@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../utils/responsivo_cbt.dart';
 
 class ScaffoldCbt extends StatelessWidget {
@@ -32,39 +33,46 @@ class ScaffoldCbt extends StatelessWidget {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final largura = constraints.maxWidth;
-            final tipo = ResponsivoCbt.tipoTela(largura);
-            final margemBarra = ResponsivoCbt.margemExternaBarra(largura);
-            final paddingHorizontal =
-                ResponsivoCbt.paddingHorizontalPagina(largura);
+            final tipo = ResponsivoCbt.tipoTela(
+              constraints.maxWidth,
+              constraints.maxHeight,
+            );
+            final margemBarra = ResponsivoCbt.margemExternaBarra(tipo);
+            final paddingHorizontal = ResponsivoCbt.paddingHorizontalPagina(
+              tipo,
+            );
+            final paddingVertical = ResponsivoCbt.paddingVerticalPagina(tipo);
+            final espacoExterno = tipo == TipoTelaCbt.mobilePaisagem
+                ? 4.0
+                : 12.0;
 
             return Center(
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: maxWidth),
                 child: Column(
                   children: [
-                    SizedBox(height: tipo == TipoTelaCbt.mobile ? 6 : 12),
+                    SizedBox(height: espacoExterno),
                     _buildCabecalho(tipo, margemBarra),
                     Expanded(
                       child: scrollable
                           ? SingleChildScrollView(
                               padding: EdgeInsets.symmetric(
                                 horizontal: paddingHorizontal,
-                                vertical: tipo == TipoTelaCbt.mobile ? 16 : 24,
+                                vertical: paddingVertical,
                               ),
                               child: child,
                             )
                           : Padding(
                               padding: EdgeInsets.symmetric(
                                 horizontal: paddingHorizontal,
-                                vertical: tipo == TipoTelaCbt.mobile ? 12 : 20,
+                                vertical: paddingVertical,
                               ),
                               child: child,
                             ),
                     ),
                     if (botoesRodape != null && botoesRodape!.isNotEmpty) ...[
                       _buildRodape(tipo, margemBarra),
-                      SizedBox(height: tipo == TipoTelaCbt.mobile ? 6 : 12),
+                      SizedBox(height: espacoExterno),
                     ],
                   ],
                 ),
@@ -78,35 +86,33 @@ class ScaffoldCbt extends StatelessWidget {
 
   Widget _buildCabecalho(TipoTelaCbt tipo, double margemBarra) {
     final alturaBrasao = switch (tipo) {
-      TipoTelaCbt.mobile => 48.0,
-      TipoTelaCbt.tablet => 64.0,
+      TipoTelaCbt.mobilePaisagem => 44.0,
+      TipoTelaCbt.tabletPaisagem => 62.0,
       TipoTelaCbt.desktop => 76.0,
     };
 
     final tamanhoTitulo = switch (tipo) {
-      TipoTelaCbt.mobile => 18.0,
-      TipoTelaCbt.tablet => 24.0,
+      TipoTelaCbt.mobilePaisagem => 20.0,
+      TipoTelaCbt.tabletPaisagem => 25.0,
       TipoTelaCbt.desktop => 30.0,
     };
 
     final tamanhoSubtitulo = switch (tipo) {
-      TipoTelaCbt.mobile => 12.5,
-      TipoTelaCbt.tablet => 14.5,
+      TipoTelaCbt.mobilePaisagem => 13.0,
+      TipoTelaCbt.tabletPaisagem => 14.5,
       TipoTelaCbt.desktop => 16.0,
     };
 
     final alturaFaixaGrena = subtitulo != null
-        ? (tipo == TipoTelaCbt.mobile ? 18.0 : 22.0)
-        : (tipo == TipoTelaCbt.mobile ? 12.0 : 18.0);
+        ? (tipo == TipoTelaCbt.mobilePaisagem ? 16.0 : 22.0)
+        : (tipo == TipoTelaCbt.mobilePaisagem ? 10.0 : 18.0);
 
     return Container(
       margin: EdgeInsets.symmetric(horizontal: margemBarra),
       decoration: BoxDecoration(
         color: azulCbt,
         border: exibirFaixaGrena
-            ? const Border(
-                bottom: BorderSide(color: douradoAvEx, width: 2.5),
-              )
+            ? const Border(bottom: BorderSide(color: douradoAvEx, width: 2.5))
             : null,
       ),
       child: Stack(
@@ -120,14 +126,14 @@ class ScaffoldCbt extends StatelessWidget {
                   Container(height: 1.5, color: douradoAvEx),
                   Container(height: alturaFaixaGrena, color: grenaAvEx),
                   Container(height: 1.5, color: douradoAvEx),
-                  SizedBox(height: tipo == TipoTelaCbt.mobile ? 8 : 12),
+                  SizedBox(height: tipo == TipoTelaCbt.mobilePaisagem ? 6 : 12),
                 ],
               ),
             ),
           Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: tipo == TipoTelaCbt.mobile ? 12 : 20,
-              vertical: tipo == TipoTelaCbt.mobile ? 8 : 10,
+              horizontal: tipo == TipoTelaCbt.mobilePaisagem ? 14 : 20,
+              vertical: tipo == TipoTelaCbt.mobilePaisagem ? 6 : 10,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -137,7 +143,7 @@ class ScaffoldCbt extends StatelessWidget {
                   height: alturaBrasao,
                   fit: BoxFit.contain,
                 ),
-                SizedBox(width: tipo == TipoTelaCbt.mobile ? 12 : 24),
+                SizedBox(width: tipo == TipoTelaCbt.mobilePaisagem ? 14 : 24),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,7 +151,7 @@ class ScaffoldCbt extends StatelessWidget {
                     children: [
                       Text(
                         'CBT Esquilo/Fennec AvEx',
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white,
@@ -158,7 +164,7 @@ class ScaffoldCbt extends StatelessWidget {
                         const SizedBox(height: 2),
                         Padding(
                           padding: EdgeInsets.only(
-                            left: tipo == TipoTelaCbt.mobile ? 6 : 24,
+                            left: tipo == TipoTelaCbt.mobilePaisagem ? 10 : 24,
                           ),
                           child: Text(
                             subtitulo!,
@@ -187,8 +193,8 @@ class ScaffoldCbt extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: margemBarra),
       padding: EdgeInsets.symmetric(
-        horizontal: tipo == TipoTelaCbt.mobile ? 12 : 24,
-        vertical: 6,
+        horizontal: tipo == TipoTelaCbt.mobilePaisagem ? 14 : 24,
+        vertical: tipo == TipoTelaCbt.mobilePaisagem ? 4 : 6,
       ),
       decoration: const BoxDecoration(
         color: azulCbt,
@@ -197,10 +203,7 @@ class ScaffoldCbt extends StatelessWidget {
           bottom: BorderSide(color: douradoAvEx, width: 2.5),
         ),
       ),
-      child: Row(
-        mainAxisAlignment: alinhamentoRodape,
-        children: botoesRodape!,
-      ),
+      child: Row(mainAxisAlignment: alinhamentoRodape, children: botoesRodape!),
     );
   }
 }

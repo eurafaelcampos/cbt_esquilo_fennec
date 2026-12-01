@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:cbt_esquilo_fennec/services/auth_service.dart';
 import 'package:cbt_esquilo_fennec/theme/app_theme.dart';
 import 'package:cbt_esquilo_fennec/screens/splash_screen.dart';
@@ -8,19 +9,18 @@ import 'package:cbt_esquilo_fennec/screens/aviso_acesso_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/termos_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/privacidade_screen.dart';
 import 'package:cbt_esquilo_fennec/screens/boas_vindas_screen.dart';
+
 import 'screens/tutorial_screen.dart';
-import 'models/capitulo_cbt.dart';
 import 'screens/menu_principal_screen.dart';
 import 'screens/sobre_screen.dart';
 
-void main() {
-  runApp(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.tema,
-      home: const CbtApp(),
-    ),
-  );
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
+  ]);
+  runApp(const CbtApp());
 }
 
 enum _EtapaApp {
@@ -76,6 +76,15 @@ class _CbtAppState extends State<CbtApp> {
 
   @override
   Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'CBT Esquilo/Fennec AvEx',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.tema,
+      home: Builder(builder: (context) => _buildTelaAtual(context)),
+    );
+  }
+
+  Widget _buildTelaAtual(BuildContext context) {
     switch (_etapa) {
       case _EtapaApp.splash:
         return SplashScreen(onFinished: _verificarAcesso);
@@ -135,35 +144,33 @@ class _CbtAppState extends State<CbtApp> {
         );
 
       case _EtapaApp.programa:
-     return MenuPrincipalScreen(
-       onSelecionarCapitulo: (capitulo) {
-         if (capitulo.numero == 22) {
-           setState(() => _etapa = _EtapaApp.sobre);
-           return;
-         }
+        return MenuPrincipalScreen(
+          onSelecionarCapitulo: (capitulo) {
+            if (capitulo.numero == 22) {
+              setState(() => _etapa = _EtapaApp.sobre);
+              return;
+            }
 
-         ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(
-             content: Text('Selecionado: ${capitulo.rotuloCompleto}'),
-             duration: const Duration(seconds: 1),
-           ),
-         );
-       },
-     );
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Selecionado: ${capitulo.rotuloCompleto}'),
+                duration: const Duration(seconds: 1),
+              ),
+            );
+          },
+        );
 
-   case _EtapaApp.sobre:
-     return SobreScreen(
-       onMenuPrincipal: () {
-         setState(() => _etapa = _EtapaApp.programa);
-       },
-     );
+      case _EtapaApp.sobre:
+        return SobreScreen(
+          onMenuPrincipal: () {
+            setState(() => _etapa = _EtapaApp.programa);
+          },
+        );
     }
   }
 
-  Widget _telaProvisoria({
-    required String titulo,
-    required String mensagem,
-  }) {
+  // ignore: unused_element
+  Widget _telaProvisoria({required String titulo, required String mensagem}) {
     return Scaffold(
       appBar: AppBar(
         title: Text(titulo),

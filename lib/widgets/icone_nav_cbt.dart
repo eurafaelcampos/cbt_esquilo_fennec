@@ -17,11 +17,10 @@ class IconeNavCbt extends StatelessWidget {
     const azulCbt = Color(0xFF144C74);
     const douradoCbt = Color(0xFFD4AF37);
 
-    final widgetVisual = Container(
+    final conteudoCirculo = Container(
       width: tamanho,
       height: tamanho,
       decoration: BoxDecoration(
-        color: azulCbt,
         borderRadius: BorderRadius.circular(4),
         border: Border.all(color: azulCbt.withValues(alpha: 0.9), width: 1),
       ),
@@ -31,28 +30,27 @@ class IconeNavCbt extends StatelessWidget {
           shape: BoxShape.circle,
           color: azulCbt,
           border: Border.all(color: Colors.white, width: 2.0),
-          boxShadow: const [
-            BoxShadow(
-              color: douradoCbt,
-              spreadRadius: 0.8,
-            ),
-          ],
+          boxShadow: const [BoxShadow(color: douradoCbt, spreadRadius: 0.8)],
         ),
         padding: const EdgeInsets.all(3),
         alignment: Alignment.center,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: child,
-        ),
+        child: FittedBox(fit: BoxFit.scaleDown, child: child),
       ),
     );
 
-    if (onTap == null) return widgetVisual;
-
-    return InkWell(
-      onTap: onTap,
+    return Material(
+      color: azulCbt,
       borderRadius: BorderRadius.circular(4),
-      child: widgetVisual,
+      clipBehavior: Clip.antiAlias,
+      child: onTap == null
+          ? conteudoCirculo
+          : InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(4),
+              splashColor: Colors.white.withValues(alpha: 0.24),
+              highlightColor: Colors.white.withValues(alpha: 0.12),
+              child: conteudoCirculo,
+            ),
     );
   }
 }

@@ -1,35 +1,47 @@
 import 'package:flutter/material.dart';
 
-enum TipoTelaCbt { mobile, tablet, desktop }
+enum TipoTelaCbt { mobilePaisagem, tabletPaisagem, desktop }
 
 class ResponsivoCbt {
-  static const double breakpointMobile = 600;
-  static const double breakpointTablet = 1024;
+  static const double alturaLimiteMobile = 500;
+  static const double larguraLimiteTablet = 1150;
 
-  static TipoTelaCbt tipoTela(double largura) {
-    if (largura < breakpointMobile) return TipoTelaCbt.mobile;
-    if (largura < breakpointTablet) return TipoTelaCbt.tablet;
+  static TipoTelaCbt tipoTela(double largura, double altura) {
+    if (altura < alturaLimiteMobile) {
+      return TipoTelaCbt.mobilePaisagem;
+    }
+    if (largura < larguraLimiteTablet) {
+      return TipoTelaCbt.tabletPaisagem;
+    }
     return TipoTelaCbt.desktop;
   }
 
-  static bool isMobile(BuildContext context) =>
-      MediaQuery.sizeOf(context).width < breakpointMobile;
-
-  static bool isTablet(BuildContext context) {
-    final w = MediaQuery.sizeOf(context).width;
-    return w >= breakpointMobile && w < breakpointTablet;
+  static TipoTelaCbt tipoDeContexto(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return tipoTela(size.width, size.height);
   }
 
-  static bool isDesktop(BuildContext context) =>
-      MediaQuery.sizeOf(context).width >= breakpointTablet;
+  /// Retorna true em telas paisagem com altura reduzida (ex.: smartphones)
+  static bool isCompacto(BuildContext context) =>
+      MediaQuery.sizeOf(context).height < alturaLimiteMobile;
 
-  static double paddingHorizontalPagina(double largura) {
-    if (largura < breakpointMobile) return 16;
-    if (largura < breakpointTablet) return 32;
-    return 48;
+  static double paddingHorizontalPagina(TipoTelaCbt tipo) {
+    return switch (tipo) {
+      TipoTelaCbt.mobilePaisagem => 24,
+      TipoTelaCbt.tabletPaisagem => 36,
+      TipoTelaCbt.desktop => 48,
+    };
   }
 
-  static double margemExternaBarra(double largura) {
-    return largura < breakpointMobile ? 8 : 16;
+  static double paddingVerticalPagina(TipoTelaCbt tipo) {
+    return switch (tipo) {
+      TipoTelaCbt.mobilePaisagem => 10,
+      TipoTelaCbt.tabletPaisagem => 18,
+      TipoTelaCbt.desktop => 24,
+    };
+  }
+
+  static double margemExternaBarra(TipoTelaCbt tipo) {
+    return tipo == TipoTelaCbt.mobilePaisagem ? 8 : 16;
   }
 }

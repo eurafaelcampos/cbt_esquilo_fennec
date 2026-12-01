@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cbt_esquilo_fennec/theme/app_theme.dart';
+import 'package:cbt_esquilo_fennec/utils/responsivo_cbt.dart';
 
 class AvisoAcessoScreen extends StatelessWidget {
   final String mensagem;
@@ -21,7 +22,8 @@ class AvisoAcessoScreen extends StatelessWidget {
   }) {
     return AvisoAcessoScreen(
       key: key,
-      mensagem: 'AGUARDANDO LIBERAÇÃO DE\nACESSO.\n\n'
+      mensagem:
+          'AGUARDANDO LIBERAÇÃO DE\nACESSO.\n\n'
           'ENTRE EM CONTATO COM A SEAC\n'
           'PELO TELEFONE:\n'
           '(11) 3278-4415\n'
@@ -39,7 +41,8 @@ class AvisoAcessoScreen extends StatelessWidget {
   }) {
     return AvisoAcessoScreen(
       key: key,
-      mensagem: 'ERRO DE CONEXÃO:\n\n'
+      mensagem:
+          'ERRO DE CONEXÃO:\n\n'
           'VERIFIQUE SUA CONEXÃO OU TENTE MAIS\nTARDE.\n\n'
           'PERSISTINDO O PROBLEMA, ENTRE EM\n'
           'CONTATO COM A SEAC PELO TELEFONE:\n'
@@ -53,44 +56,98 @@ class AvisoAcessoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'CBT Esquilo/Fennec AvEx',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.tituloApp,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final tipo = ResponsivoCbt.tipoTela(
+              constraints.maxWidth,
+              constraints.maxHeight,
+            );
+            final isCompacto = tipo == TipoTelaCbt.mobilePaisagem;
+
+            final tamanhoTitulo = switch (tipo) {
+              TipoTelaCbt.mobilePaisagem => 24.0,
+              TipoTelaCbt.tabletPaisagem => 30.0,
+              TipoTelaCbt.desktop => 36.0,
+            };
+
+            final tamanhoSubtitulo = switch (tipo) {
+              TipoTelaCbt.mobilePaisagem => 14.5,
+              TipoTelaCbt.tabletPaisagem => 18.0,
+              TipoTelaCbt.desktop => 20.0,
+            };
+
+            final botaoTentar = SizedBox(
+              width: isCompacto ? 190 : 210,
+              height: isCompacto ? 38 : 44,
+              child: ElevatedButton(
+                onPressed: onTentarNovamente,
+                child: const Text('Tentar novamente'),
               ),
-              const SizedBox(height: 36),
-              Text(
-                mensagem,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.subtitulo,
-              ),
-              const SizedBox(height: 40),
-              SizedBox(
-                width: 210,
-                height: 44,
-                child: ElevatedButton(
-                  onPressed: onTentarNovamente,
-                  child: const Text('Tentar novamente'),
+            );
+
+            final botaoVoltar = onVoltarRegistro != null
+                ? TextButton(
+                    onPressed: onVoltarRegistro,
+                    child: Text(
+                      'Voltar ao registro',
+                      style: AppTextStyles.corpo.copyWith(
+                        fontSize: isCompacto ? 14.5 : 16.0,
+                      ),
+                    ),
+                  )
+                : null;
+
+            return Center(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: isCompacto ? 12 : 32,
                 ),
-              ),
-              if (onVoltarRegistro != null) ...[
-                const SizedBox(height: 16),
-                TextButton(
-                  onPressed: onVoltarRegistro,
-                  child: const Text(
-                    'Voltar ao registro',
-                    style: AppTextStyles.corpo,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'CBT Esquilo/Fennec AvEx',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.tituloApp.copyWith(
+                          fontSize: tamanhoTitulo,
+                        ),
+                      ),
+                      SizedBox(height: isCompacto ? 14 : 36),
+                      Text(
+                        mensagem,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.subtitulo.copyWith(
+                          fontSize: tamanhoSubtitulo,
+                          height: isCompacto ? 1.25 : 1.35,
+                        ),
+                      ),
+                      SizedBox(height: isCompacto ? 18 : 40),
+                      if (isCompacto && botaoVoltar != null)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            botaoTentar,
+                            const SizedBox(width: 16),
+                            botaoVoltar,
+                          ],
+                        )
+                      else ...[
+                        botaoTentar,
+                        if (botaoVoltar != null) ...[
+                          const SizedBox(height: 16),
+                          botaoVoltar,
+                        ],
+                      ],
+                    ],
                   ),
                 ),
-              ],
-            ],
-          ),
+              ),
+            );
+          },
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cbt_esquilo_fennec/theme/app_theme.dart';
+import 'package:cbt_esquilo_fennec/utils/responsivo_cbt.dart';
 import 'package:cbt_esquilo_fennec/widgets/botao_cbt.dart';
 
 class PrivacidadeScreen extends StatefulWidget {
@@ -34,7 +35,7 @@ As finalidades e respectivas bases legais utilizadas no tratamento de dados pess
 - Cumprimento de obrigação legal: Obrigação legal (Art. 7º, II, LGPD)
 
 6. Retenção dos dados
-Os dados pessoais poderão ser armazenados mesmo após a conclusão do tratamento, quando necessários para cumprimento de obrigações legais, uso exclusivo do controlador com anonimização, ou em estudos por órgãos de pesquisa.
+Os dados pessoais poderão ser armazenados mesmo após a conclusão do tratamento, quando necessários para cumprimento de obrigations legais, uso exclusivo do controlador com anonimização, ou em estudos por órgãos de pesquisa.
 
 7. Uso de cookies e tecnologias similares
 O aplicativo poderá utilizar tecnologias como cookies ou identificadores anônimos para melhorar a experiência do usuário, armazenar preferências e gerar estatísticas de uso. O usuário pode configurar seu dispositivo para desativar essas tecnologias, ciente de que isso pode afetar o desempenho do aplicativo.
@@ -62,60 +63,92 @@ Esta política pode ser modificada a qualquer momento para se adequar a mudança
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 880),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-              child: Column(
-                children: [
-                  const Text(
-                    'CBT Esquilo/Fennec AvEx',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.tituloApp,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final tipo = ResponsivoCbt.tipoTela(
+              constraints.maxWidth,
+              constraints.maxHeight,
+            );
+            final isCompacto = tipo == TipoTelaCbt.mobilePaisagem;
+
+            final tamanhoTitulo = switch (tipo) {
+              TipoTelaCbt.mobilePaisagem => 22.0,
+              TipoTelaCbt.tabletPaisagem => 30.0,
+              TipoTelaCbt.desktop => 36.0,
+            };
+
+            final tamanhoSecao = switch (tipo) {
+              TipoTelaCbt.mobilePaisagem => 15.0,
+              TipoTelaCbt.tabletPaisagem => 20.0,
+              TipoTelaCbt.desktop => 24.0,
+            };
+
+            final tamanhoTextoPolitica = switch (tipo) {
+              TipoTelaCbt.mobilePaisagem => 13.5,
+              TipoTelaCbt.tabletPaisagem => 14.5,
+              TipoTelaCbt.desktop => 15.0,
+            };
+
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 880),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: isCompacto ? 8 : 20,
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'POLÍTICA DE PRIVACIDADE',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.tituloSecao,
-                  ),
-                  const SizedBox(height: 16),
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(color: Colors.black, width: 1),
+                  child: Column(
+                    children: [
+                      Text(
+                        'CBT Esquilo/Fennec AvEx',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.tituloApp.copyWith(
+                          fontSize: tamanhoTitulo,
+                        ),
                       ),
-                      child: Scrollbar(
-                        controller: _scrollController,
-                        thumbVisibility: true,
-                        child: SingleChildScrollView(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.all(16),
-                          child: const Text(
-                            _textoPolitica,
-                            style: TextStyle(
-                              fontFamily: AppTextStyles.fontFamily,
-                              color: AppColors.textoEscuro,
-                              fontSize: 15,
-                              height: 1.45,
+                      SizedBox(height: isCompacto ? 2 : 8),
+                      Text(
+                        'POLÍTICA DE PRIVACIDADE',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.tituloSecao.copyWith(
+                          fontSize: tamanhoSecao,
+                        ),
+                      ),
+                      SizedBox(height: isCompacto ? 8 : 16),
+                      Expanded(
+                        child: Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(color: Colors.black, width: 1),
+                          ),
+                          child: Scrollbar(
+                            controller: _scrollController,
+                            thumbVisibility: true,
+                            child: SingleChildScrollView(
+                              controller: _scrollController,
+                              padding: EdgeInsets.all(isCompacto ? 12 : 16),
+                              child: Text(
+                                _textoPolitica,
+                                style: TextStyle(
+                                  fontFamily: AppTextStyles.fontFamily,
+                                  color: AppColors.textoEscuro,
+                                  fontSize: tamanhoTextoPolitica,
+                                  height: 1.45,
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
+                      SizedBox(height: isCompacto ? 10 : 18),
+                      BotaoCbt(texto: 'Concordo', onPressed: widget.onConcordo),
+                    ],
                   ),
-                  const SizedBox(height: 18),
-                  BotaoCbt(
-                    texto: 'Concordo',
-                    onPressed: widget.onConcordo,
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

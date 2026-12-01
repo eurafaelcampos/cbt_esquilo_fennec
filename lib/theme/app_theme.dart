@@ -12,7 +12,7 @@ class AppColors {
 
 class AppTextStyles {
   // Troque null pelo nome da fonte quando adicionar os arquivos .ttf (ex: 'Verdana' ou 'Inter')
-  static const String? fontFamily = 'IBMPlexSans';
+  static const String fontFamily = 'IBMPlexSans';
 
   // Título principal no topo das telas (ex: "CBT Esquilo/Fennec AvEx")
   static const TextStyle tituloApp = TextStyle(
@@ -21,11 +21,7 @@ class AppTextStyles {
     fontSize: 36,
     fontWeight: FontWeight.w500,
     shadows: [
-      Shadow(
-        offset: Offset(1.5, 1.5),
-        blurRadius: 2,
-        color: Colors.black45,
-      ),
+      Shadow(offset: Offset(1.5, 1.5), blurRadius: 2, color: Colors.black45),
     ],
   );
 
@@ -101,10 +97,7 @@ class AppTheme {
           textStyle: AppTextStyles.botao,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(3),
-            side: const BorderSide(
-              color: AppColors.destaqueLaranja,
-              width: 2,
-            ),
+            side: const BorderSide(color: AppColors.destaqueLaranja, width: 2),
           ),
         ),
       ),

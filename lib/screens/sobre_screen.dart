@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../utils/responsivo_cbt.dart';
 import '../widgets/icone_nav_cbt.dart';
 import '../widgets/scaffold_cbt.dart';
@@ -6,10 +7,7 @@ import '../widgets/scaffold_cbt.dart';
 class SobreScreen extends StatelessWidget {
   final VoidCallback onMenuPrincipal;
 
-  const SobreScreen({
-    super.key,
-    required this.onMenuPrincipal,
-  });
+  const SobreScreen({super.key, required this.onMenuPrincipal});
 
   static const Color _azulCbt = Color(0xFF144C74);
   static const Color _laranjaAvEx = Color(0xFFF39C12);
@@ -27,7 +25,7 @@ class SobreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = ResponsivoCbt.isMobile(context);
+    final isMobile = ResponsivoCbt.isCompacto(context);
 
     return ScaffoldCbt(
       subtitulo: 'Cap 22-Sobre',

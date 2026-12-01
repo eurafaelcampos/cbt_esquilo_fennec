@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../utils/responsivo_cbt.dart';
 import '../widgets/icone_nav_cbt.dart';
 import '../widgets/scaffold_cbt.dart';
@@ -6,14 +7,11 @@ import '../widgets/scaffold_cbt.dart';
 class TutorialScreen extends StatelessWidget {
   final VoidCallback onVoltar;
 
-  const TutorialScreen({
-    super.key,
-    required this.onVoltar,
-  });
+  const TutorialScreen({super.key, required this.onVoltar});
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = ResponsivoCbt.isMobile(context);
+    final isMobile = ResponsivoCbt.isCompacto(context);
     final tamanhoIcone = isMobile ? 46.0 : 56.0;
 
     final itensTutorial = <_ItemTutorial>[
@@ -75,8 +73,7 @@ class TutorialScreen extends StatelessWidget {
             ),
           ),
         ),
-        descricao:
-            'Botão Interatividade, pressione-o para ver onde está a interatividade no assunto em estudo.',
+        descricao: 'Botão Interatividade, pressione-o para ver onde está a interatividade no assunto em estudo.',
       ),
       _ItemTutorial(
         icone: IconeNavCbt(
@@ -90,24 +87,21 @@ class TutorialScreen extends StatelessWidget {
             ),
           ),
         ),
-        descricao:
-            'Botão Ajuda, pressione-o para ver uma planilha com as abreviaturas usadas.',
+        descricao: 'Botão Ajuda, pressione-o para ver uma planilha com as abreviaturas usadas.',
       ),
       _ItemTutorial(
         icone: IconeNavCbt(
           tamanho: tamanhoIcone,
           child: const Icon(Icons.volume_up, color: Colors.white, size: 26),
         ),
-        descricao:
-            'Botão Som Ativado, pressione-o para alternar entre ativado e desativado. Desabilitado nesta versão.',
+        descricao: 'Botão Som Ativado, pressione-o para alternar entre ativado e desativado. Desabilitado nesta versão.',
       ),
       _ItemTutorial(
         icone: IconeNavCbt(
           tamanho: tamanhoIcone,
           child: const Icon(Icons.volume_off, color: Colors.white, size: 26),
         ),
-        descricao:
-            'Botão Som Desativado, pressione-o para alternar entre ativado e desativado. Desabilitado nesta versão.',
+        descricao: 'Botão Som Desativado, pressione-o para alternar entre ativado e desativado. Desabilitado nesta versão.',
       ),
       _ItemTutorial(
         icone: IconeNavCbt(
@@ -121,8 +115,7 @@ class TutorialScreen extends StatelessWidget {
             ),
           ),
         ),
-        descricao:
-            'Botão Realidade Aumentada disponível. Utilize o aplicativo CBT EsqFennec AvEx RA.',
+        descricao: 'Botão Realidade Aumentada disponível. Utilize o aplicativo CBT EsqFennec AvEx RA.',
       ),
     ];
 
@@ -170,8 +163,5 @@ class _ItemTutorial {
   final Widget icone;
   final String descricao;
 
-  const _ItemTutorial({
-    required this.icone,
-    required this.descricao,
-  });
+  const _ItemTutorial({required this.icone, required this.descricao});
 }
